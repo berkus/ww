@@ -1,0 +1,35 @@
+White Water, by Andrew Walrond (andrew@walrond.org)
+
+For now, the software is only _known_ to build and run on Gnu/Linux based operating systems.
+It probably builds and works just fine on many other Unix-like systems, but it hasn't been
+tested by me.
+
+Requirements:
+-------------
+
+GCC v3.3.1 or newer
+OpenSSL
+
+Build
+-----
+
+Using Gnu make and gcc,
+
+	tar -xjf ww-?.?.tar.bz2
+	cd ww-?.?
+	make clean
+	make deps
+	make
+
+This will build the 'ww' executable, which is all you need. Just copy it to somewhere in
+your path.
+
+PROBLEMS
+--------
+
+Some (debian?) people have reported that the gcc c++ compiler, 'g++', is not in their
+path. You can get round this by adding 'CPP=gcc' to the make commands above.
+
+For any other problems, ask for help on the mailing list
+
+	ww@lists.walrond.org

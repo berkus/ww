@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+
+	<head>
+		<title>Installing White Water</title>
+		<link rel="stylesheet" href="style.css" type="text/css" />
+	</head>
+	
+	<body>
+		<h1>Installing White Water</h1><hr />
+
+			<p>Right now, WW is only <i>known</i> to build and run on Gnu-Linux based operating systems. If you try some other platform, let me know how you get on.</p>
+			<p>You need <b>Gnu Make</b>, <b>GCC 3.3.1</b> or newer and recent <b>OpenSSL</b> libraries.</p>
+			<pre>tar -xjf ww-?.?.tar.bz2
+cd ww-?.?
+make clean
+make deps
+make
+cp ww /usr/local/bin/</pre>
+
+		<h3>Problems?</h3>
+		<p>Some (debian?) people have reported that the gcc c++ compiler, 'g++', is not in their
+			path. You can get round this by adding 'CPP=gcc' to the make commands above.</p>
+		<p>For any other problems, ask for help on the <a href="mailto:ww@lists.walrond.org">mailing list</a>.</p>
+
+		<hr />
+		<address><a href="mailto:andrew@walrond.org"></a></address>
+			
+	</body>
+
+</html>
+	

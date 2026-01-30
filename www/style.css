@@ -1,0 +1,20 @@
+h1 {
+	background-color: blue;
+	color: white;
+}
+
+/* Margins and padding are defined as top right bottom left */
+
+pre {
+	background-color: #ffffaa;
+	color: black;
+	border-style: solid;
+	border-width: thin;
+	margin: .5cm .5cm .5cm .5cm;
+	padding: .5cm .5cm .5cm .5cm;
+	font-size: small;
+}
+
+.links {
+	font-size: small;
+}

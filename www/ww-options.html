@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+
+	<head>
+		<title>White Water Options</title>
+		<link rel="stylesheet" href="style.css" type="text/css" />
+	</head>
+	
+	<body>
+		<h1>White Water Options</h1><hr />
+			
+			<pre>
+    --version
+    --daemon
+    --ad/address        address&lt;:port&gt;
+    --bs/block-size     kilobytes (default 30)
+    --ca/cache          path
+    --vc/verify-cache
+    --us/user           ip|address&lt;&#47subnet bits&gt; ...
+    --ms/max-streams    number (default 10)
+    --mc/max-clients    number (default 100)
+    --do/download       URI ...
+    --up/upload         filename ...
+    --al/alias          URI/alias ...
+    --mi/mirror         address&lt;:port&gt; update_interval (in hours)
+    --ve/verbosity      0&lt;=number&lt;=2 (default 1)
+    --pr/progress</pre>
+
+		<p>Each option is shown in its short and long form. Optional parts are shown enclosed by &lt;&gt;</p>
+
+		<h3><tt>--version</tt></h3>
+    <p>Show the version number</p>
+
+		<h3><tt>--daemon</tt></h3>
+    <p>Run in the background. Mostly used in proxy&#47server mode, but can also be useful to put a large up/download into the background. Messages are sent to the system log rather than stderr.</p>
+
+		<h3><tt>--address        address&lt;:port&gt;</tt></h3>
+		<p>Selects either the local address in proxy&#47server mode, a target address for uploads or a proxy address for downloads. Alternatively, the environment variable WW_PROXY can be used.</p>
+
+		<h3><tt>--block-size     kilobytes (default 30)</tt></h3>
+    <p>Files are chopped into small chunks for bandwidth sharing. The default block size (30k) can be changed with this option.</p>
+
+		<h3><tt>--cache          path</tt></h3>
+    <p>Specify a permanent cache location. Otherwise a temporary cache is created in &#47tmp&#47 and deleted on exit.</p>
+
+		<h3><tt>--verify-cache</tt></h3>
+    <p>Check the cryptographic hash of every file and block in the cache when starting a proxy&#47server. Corrupt files and blocks are deleted.</p>
+
+		<h3><tt>--allow-download ip|address&lt;&#47subnet bits&gt; ...</tt></h3>
+    <p>Specifies who can download from this server when it is acting as a shared proxy server. Already cached files can always be downloaded by anybody, but the proxy will only fetch new files for hosts specified with this option.</p>
+
+		<h3><tt>--user   ip|address&lt;&#47subnet bits&gt; ...</tt></h3>
+    <p>Specifies priviledged users of a proxy server. Priviledged users can upload and publish files on the server, and when using it as a proxy can ask it to download and cache new files.
+			Unpriviledged users can only download existing cached files. The server will <b>not</b> fetch any new files for unpriviledged users.</p>
+
+		<h3><tt>--max-streams   number (default is 10)</tt></h3>
+    <p>The maximum number of simultaneous streams that will be attempted during downloads</p>
+
+		<h3><tt>--max-clients   number (default is 100)</tt></h3>
+    <p>The maximum number of simultaneous bandwidth sharing streams that are allowed.</p>
+
+		<h3><tt>--download       tag ...</tt></h3>
+    <p>Specifes tags to be downloaded. Tags are also read from stdin.</p>
+
+		<h3><tt>--upload         filename ...</tt></h3>
+    <p>Specifies files to be uploaded (published).</p>
+
+		<h3><tt>--alias          URI/alias ...</tt></h3>
+    <p>Sets or redirects an existing alias for a published file</p>
+
+		<h3><tt>--mirror         address&lt;:port&gt; update_interval (hours 0=cancel)</tt></h3>
+    <p>Sends instructions to the ww proxy/server identified either by the --address option or the WW_PROXY environment variable to mirror the given ww server, with an update interval given as an integral number of hours. An update interval of 0 cancels the mirroring.</p>
+
+		<h3><tt>--verbosity      0&lt;=number&lt;=2 (default 1)</tt></h3>
+    </p>Sends verbose traffic information to stderr.</p>
+
+		<h3><tt>--progress</tt></h3>
+    <p>Displays some progress information during uploads and downloads.</p>
+
+		<hr />
+	<address><a href="mailto:andrew@bob.mobile"></a></address>
+
+	</body>
+
+</html>
+	

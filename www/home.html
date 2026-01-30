@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+
+	<head>
+		<title> White Water </title>
+		<link rel="stylesheet" href="style.css" type="text/css" />
+		<style type="text/css">
+			</style> 
+	</head>
+	<body>
+		<h1 align="center">Welcome to the White Water Homepage!</h1>
+		<p align="center"><i>A file publishing tool with bandwidth sharing and integrity checking, by <a href="mailto:andrew@walrond.org">Andrew Walrond</a></i></p>
+		<hr />
+			<h2 align="center">Latest Version: <a href="ftp://ftp.walrond.org/ww/ww-2.28.tar.bz2">2.28</a></h2>
+			<h2 align="center"></h2>
+
+			<p>White Water allows people with limited or metered bandwidth to publish files for download by
+				thousands of people without saturating their bandwidth. Downloaders participate by distributing
+				chunks of the file amongst themselves but gain by downloading several parts of the file
+				simultaneously. The download speed will generally be limited only by the downloaders own bandwidth,
+				not that of the publisher.</p>
+			<p>White water can also be used in server or <i>proxy</i> mode, publishing and downloading files for
+				entire networks whilst providing more permanent sharing of cached files.</p>
+
+			<h3>Features</h3>
+			<ul>
+				<li><i>Extremely</i> simple to use</li>
+				<li>Written in c++ - portable, accessible, small and <i>fast</i></li>
+				<li>Multi-threaded - tunable, efficient and scalable</li>
+			</ul>
+
+			<h3>News</h3>
+			<p>Version 2.23:
+				<ul>
+					<li>Fix file descriptor reference counting which caused an assert() after serving lots of files in proxy mode.</li>
+					<li>Add --verify-cache option, and do not verify cache on every proxy startup (because it takes ages with a large cache).</li>
+				</ul>
+			</p>
+			<p>Version 2.22: Fix compilation on 64bit platforms</p>
+			<p>Version 2.12: --mirror with an update interval of 0 stops mirroring the server.</p>
+			<p>Version 2.10 introduces a new <b>--mirror</b> option with which you can ask your ww proxy/server to
+		mirror all files published by another server.</p>
+		
+		<h3>Mailing lists</h3>
+		<p>You can get information about the available mailing lists at <a href="http://lists.walrond.org/mailman/listinfo">lists.walrond.org/mailman/listinfo</a>.</p>
+
+		<hr/>
+	</body>
+</html>

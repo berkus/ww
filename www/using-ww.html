@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+
+	<head>
+		<title>Using White Water</title>
+		<link rel="stylesheet" href="style.css" type="text/css" />
+	</head>
+	
+	<body>
+		<h1>Using White Water</h1><hr />
+			
+			<h3>Uniform Resource Identifiers</h3>
+			<p>A file published by WW has an associated URI of the form <b>ww://net_address:port_number/hash-label</b>.
+		Sometimes an alias is assigned to a file on the publishing ww server, in which case a shorter form of URI is available, <b>ww://net_address:port_number//alias</b>.</p>
+			<pre>ww://ww.rubyx.org:49000/3374c170a3f5727343956a86b4d3114a1a1b16f4-gedit-2.4.1.rar
+ww://ww.rubyx.org:49000//gedit-latest</pre>
+		<p>The big hexadecimal number is a SHA1 cryptographic hash and is used to uniquely identify and validate the file.</p>
+
+		<h3>Downloading</h3>
+		<p>To download the file,</p>
+		<pre>ww --progress --download ww://ww.rubyx.org:49000/3374c170a3f5727343956a86b4d3114a1a1b16f4-gedit-2.4.1.rar</pre>
+		<p>If you have multiple URIs in a file, you can download them all with</p>
+		<pre>ww --progress < uris </pre>
+		<p> If you have a network of machines, multiple users, or just want to participate in bandwidth sharing
+			on a more permanent basis, run a ww daemon on your gateway machine and have all other machines use it
+			as a proxy:</p>
+		<ul>
+			<li>Choose a port number and stick to it. This is especially important if you intend to publish files as the port number forms part of the URI.</li>
+			<li>Configure the firewall to allow external tcp and udp access to your chosen port.</li>
+			<li>WW should <b>not</b> be run as root. You may want to create a new user just for WW.</li>
+			<li>Make a cache directory (eg /var/ww) and set r/w/x permissions for your ww user</li>
+			<li>Start ww, either in the foreground, or as a daemon (--daemon), giving user rights
+				to your internal network(s):</li>
+			<pre>ww --address net_address:port --cache /var/ww/ --user 192.168.0/24</pre>
+			<li>Set WW_PROXY on all other machines</li>
+			<pre>export WW_PROXY=net_address:port</pre>
+		</ul>
+
+		<h3>Publishing</h3>
+		<p>Make sure you gave yourself user rights when you started the proxy/server. Upload the file(s) to the proxy/server, optionally redirecting the URIs to a file.</p>
+		<pre>ww --address net_address:port --upload *.tar.bz2 --progress &gt uris</pre>
+		<p>If you omit the --address option, the server specified by the WW_PROXY environment is assumed.</p>
+
+		<h3>Aliasing</h3>
+		<p>One of the strengths of ww is the SHA1 cryptographic hash which is part of the URI. This guarantees to the downloader that the file they receive is exactly the file they requested and has not been modifed, even by the publisher, since the URI was created. However, it is sometimes useful to have a constant URI which can be used to identify a variable file. For example, the latest version of gedit as in the example URI's above. Creating or redirecting an existing alias is very simple.</p>
+		<pre>ww --alias ww://ww.rubyx.org:49000/3374c170a3f5727343956a86b4d3114a1a1b16f4-gedit-2.4.1.rar/gedit-latest</pre>
+
+		<h3>Mirroring</h3>
+		<p>If you want your proxy/server to mirror and provide bandwidth support for another server, use the --mirror command. Assuming my-proxy-server is running and you have user rights, you could ask it to mirror the Rubyx server by issuing the following command:</p>
+		<pre>ww --address my-proxy-server:my-proxy-port --mirror ww.rubyx.org:49000 24</pre>
+		<p>In this example, the proxy server will check and fetch any new files every 24 hours. <i>Your proxy server will only mirror files actually published by ww.rubyx.org, not all the other files it might have cached on behalf of it's users.</i> You needn't supply the --address option if the WW_PROXY environment variable is set.</p>
+		<p>Thats it. Publish your files, publicise their URIs on your website and people can start downloading your files.</p>
+		<hr />
+			<address><a href="mailto:andrew@walrond.org"></a></address>
+			
+	</body>
+	
+</html>
+	
